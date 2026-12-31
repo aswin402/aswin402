@@ -47,7 +47,7 @@ I'm **Aswin Vishal** (`@aswin402`), an ECE engineer from India building **Rust**
   </tr>
   <tr>
     <td width="50%" valign="top">
-      <h3><a href="https://github.com/aswin402/bloodycontext">bloodycontext</a></h3>
+      <h3><a href="https://github.com/aswin402/kakera">kakera</a></h3>
       <p>Zero-LLM deterministic context compiler combining Stack-Graph code analysis, hypergraph memory, and progressive MCP profiles for local and frontier models.</p>
       <sub><code>Blood 0.0.24</code> &middot; <code>GraphRAG</code> &middot; <code>MCP</code></sub>
     </td>

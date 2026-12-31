@@ -71,7 +71,7 @@ query($login: String!) {
 """
 
 # Native Blood 0.0.24 repos (GitHub Linguist doesn't yet classify .blood files)
-BLOOD_REPO_HINTS = ("blood", "zstudio", "zdoctor", "zpkg", "chizucode")
+BLOOD_REPO_HINTS = ("blood", "kakera", "zstudio", "zdoctor", "zpkg", "chizucode")
 
 THEMES = {
     "dark": {
