@@ -20,13 +20,13 @@
 
 ---
 
-### Systems engineer &amp; full-stack builder — shipping fast, local-first software.
+### Systems, cloud platform &amp; full-stack engineer — shipping fast, local-first software.
 
-I'm **Aswin Vishal** (`@aswin402`), an ECE engineer from India building single-binary **Rust** and native **Blood (`0.0.24`)** tools, local AI agent systems, and full-stack **TypeScript / Flutter** applications.
+I'm **Aswin Vishal** (`@aswin402`), an ECE engineer from India building **Rust** and native **Blood (`0.0.24`)** tools, local AI agent engines, **Azure / AWS / Kubernetes / Terraform** infrastructure, and full-stack **TypeScript / Flutter** applications.
 
 - **Building** — [**zenko**](https://github.com/aswin402/zenko) (local Rust AI orchestrator) and [**zstudio**](https://github.com/aswin402/zstudio) (pure-Blood Vulkan 3D &amp; media studio)
+- **Cloud &amp; Platform** — Azure (Entra ID, RBAC, VNet, Key Vault, ADLS Gen2, Databricks, DevOps) &amp; AWS (IAM, S3, KMS, EMR, K8s, Terraform)
 - **Crafting** — [**kurohi**](https://github.com/aswin402/kurohi) themes and [**my_readme**](https://github.com/aswin402/my_readme) documentation lab
-- **Open to** — Systems, AI infrastructure, and full-stack engineering roles or collaborations
 
 ---
 
