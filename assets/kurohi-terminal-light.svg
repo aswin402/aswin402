@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 386" width="960" height="386" role="img" aria-label="Aswin Vishal — Terax Kurohi Profile Terminal (kurohi-washi)">
+  <defs>
+    <linearGradient id="kTerm_light_bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fcfafa"/>
+      <stop offset="100%" stop-color="#f3ecea"/>
+    </linearGradient>
+    <linearGradient id="kTerm_light_enso" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#c4160c"/>
+      <stop offset="55%" stop-color="#b84a0c"/>
+      <stop offset="100%" stop-color="#9a6400"/>
+    </linearGradient>
+  </defs>
+
+  <rect x="1" y="1" width="958" height="384" rx="14" fill="url(#kTerm_light_bg)" stroke="#ddd0cc" stroke-width="2"/>
+  <path d="M 15 1 H 945 Q 959 1 959 15 V 38 H 1 V 15 Q 1 1 15 1 Z" fill="#efe6e3"/>
+  <line x1="1" y1="38" x2="959" y2="38" stroke="#ddd0cc" stroke-width="1.5"/>
+
+  <circle cx="22" cy="19" r="5.5" fill="#c4160c"/>
+  <circle cx="40" cy="19" r="5.5" fill="#b84a0c"/>
+  <circle cx="58" cy="19" r="5.5" fill="#0f7a53"/>
+  <text x="480" y="23" text-anchor="middle" fill="#756569" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12">terax (kurohi-washi) — aswin --profile --verbose</text>
+
+  <!-- Left Geometric Kurohi Enso Emblem -->
+  <g transform="translate(158, 198)">
+    <!-- Outer faint astrolabe rings -->
+    <circle cx="0" cy="0" r="106" fill="none" stroke="#ddd0cc" stroke-width="1" stroke-dasharray="3 5"/>
+    <circle cx="0" cy="0" r="74" fill="none" stroke="#e7dcd9" stroke-width="1.2"/>
+    <!-- Cardinal ticks -->
+    <line x1="0" y1="-114" x2="0" y2="-101" stroke="#b84a0c" stroke-width="1.6"/>
+    <line x1="0" y1="101" x2="0" y2="114" stroke="#b84a0c" stroke-width="1.6"/>
+    <line x1="-114" y1="0" x2="-101" y2="0" stroke="#b84a0c" stroke-width="1.6"/>
+    <line x1="101" y1="0" x2="114" y2="0" stroke="#b84a0c" stroke-width="1.6"/>
+    <!-- Sumi-e Enso Open Brush Arc -->
+    <path d="M 62 -66 A 90 90 0 1 0 88 22" fill="none" stroke="url(#kTerm_light_enso)" stroke-width="11" stroke-linecap="round"/>
+    <path d="M 55 -59 A 81 81 0 1 0 79 20" fill="none" stroke="#141011" stroke-width="1.5" stroke-opacity="0.22" stroke-linecap="round"/>
+    <!-- Crimson Ember Seal Dot -->
+    <circle cx="77" cy="-42" r="6" fill="#c4160c"/>
+    <!-- Geometric AV Monogram (optically centered inside Enso) -->
+    <polyline points="-42,26 -18,-32 6,26" fill="none" stroke="#141011" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <line x1="-33" y1="8" x2="-3" y2="8" stroke="#141011" stroke-width="5" stroke-linecap="round"/>
+    <polyline points="6,-26 24,26 42,-26" fill="none" stroke="#b84a0c" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="0" y="138" text-anchor="middle" fill="#756569" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" letter-spacing="2.4">KUROHI · ASWIN402</text>
+  </g>
+
+  <line x1="296" y1="62" x2="296" y2="356" stroke="#e7dcd9" stroke-width="1.2"/>
+
+  <!-- Right Terminal Profile Spec -->
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13">
+    <polyline points="324,66 332,71.5 324,77" fill="none" stroke="#c4160c" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="342" y="76" fill="#141011" font-weight="600">aswin --profile --kurohi</text>
+
+    <text x="324" y="110" fill="#b84a0c" font-weight="700" font-size="14.5">ASWIN VISHAL</text>
+    <text x="454" y="110" fill="#756569" font-size="12.5">@aswin402 · India (UTC+05:30)</text>
+    <line x1="324" y1="124" x2="928" y2="124" stroke="#ddd0cc"/>
+
+    <text x="324" y="152" fill="#756569">focus</text>
+    <text x="434" y="152" fill="#141011">Systems, Local AI Agent Infra &amp; Full-Stack Apps</text>
+
+    <text x="324" y="178" fill="#756569">languages</text>
+    <text x="434" y="178" fill="#9a6400">Rust · Blood 0.0.24 · TypeScript · Dart · Python</text>
+
+    <text x="324" y="204" fill="#756569">ai engines</text>
+    <text x="434" y="204" fill="#006d8f">Zenko · BloodyContext · bloodytools · agent_wiki</text>
+
+    <text x="324" y="230" fill="#756569">dev tools</text>
+    <text x="434" y="230" fill="#0f7a53">ZStudio · zdoctor · zpkg · my_readme · Kurohi</text>
+
+    <text x="324" y="256" fill="#756569">web/mobile</text>
+    <text x="434" y="256" fill="#4d4043">Next.js · Bun · Hono · PostgreSQL · Flutter</text>
+
+    <text x="324" y="282" fill="#756569">velocity</text>
+    <text x="434" y="282" fill="#141011">4,214 contribs/yr · 50d streak · 152 public repos</text>
+
+    <text x="324" y="308" fill="#756569">contact</text>
+    <text x="434" y="308" fill="#6b3fa0">aswinvishal402@gmail.com</text>
+
+    <!-- Kurohi 6-accent swatch bar -->
+    <rect x="324" y="336" width="36" height="14" rx="3.5" fill="#c4160c"/><rect x="368" y="336" width="36" height="14" rx="3.5" fill="#b84a0c"/><rect x="412" y="336" width="36" height="14" rx="3.5" fill="#9a6400"/><rect x="456" y="336" width="36" height="14" rx="3.5" fill="#0f7a53"/><rect x="500" y="336" width="36" height="14" rx="3.5" fill="#006d8f"/><rect x="544" y="336" width="36" height="14" rx="3.5" fill="#6b3fa0"/>
+    <text x="928" y="348" text-anchor="end" fill="#756569" font-size="11">palette: kurohi-washi</text>
+  </g>
+</svg>

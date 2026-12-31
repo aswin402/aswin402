@@ -1,0 +1,39 @@
+name: Update Kurohi Profile Visuals
+
+on:
+  schedule:
+    - cron: "30 0 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  refresh-visuals:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Regenerate Kurohi SVGs and README activity snapshot
+        env:
+          GITHUB_TOKEN: ${{ secrets.PROFILE_GH_TOKEN || github.token }}
+          GITHUB_USERNAME: aswin402
+        run: python3 scripts/generate_visuals.py
+
+      - name: Commit updated visuals if changed
+        run: |
+          if [ -n "$(git status --porcelain assets/ README.md)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add assets/kurohi-telemetry-dark.svg assets/kurohi-telemetry-light.svg assets/kurohi-terminal-dark.svg assets/kurohi-terminal-light.svg README.md
+            git commit -m "chore(visuals): sync Kurohi telemetry and activity snapshot"
+            git push
+          else
+            echo "No visual changes detected."
+          fi
