@@ -1,4 +1,4 @@
-name: Update Kurohi Profile Visuals
+name: Update Kurohi Telemetry
 
 on:
   schedule:
@@ -20,20 +20,20 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Regenerate Kurohi SVGs and README activity snapshot
+      - name: Regenerate Kurohi telemetry SVGs
         env:
           GITHUB_TOKEN: ${{ secrets.PROFILE_GH_TOKEN || github.token }}
           GITHUB_USERNAME: aswin402
         run: python3 scripts/generate_visuals.py
 
-      - name: Commit updated visuals if changed
+      - name: Commit updated telemetry if changed
         run: |
-          if [ -n "$(git status --porcelain assets/ README.md)" ]; then
+          if [ -n "$(git status --porcelain assets/)" ]; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add assets/kurohi-telemetry-dark.svg assets/kurohi-telemetry-light.svg assets/kurohi-terminal-dark.svg assets/kurohi-terminal-light.svg README.md
-            git commit -m "chore(visuals): sync Kurohi telemetry and activity snapshot"
+            git add assets/kurohi-telemetry-dark.svg assets/kurohi-telemetry-light.svg
+            git commit -m "chore(telemetry): sync daily Kurohi activity charts"
             git push
           else
-            echo "No visual changes detected."
+            echo "No telemetry changes detected."
           fi

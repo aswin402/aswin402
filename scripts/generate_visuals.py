@@ -1,7 +1,6 @@
 #!/usr/bin/env python3
 """
-Generate dark & light Kurohi-themed SVG visuals (telemetry dashboard + terax profile card)
-and optionally sync the ASCII activity breakdown block in README.md using real GitHub GraphQL data.
+Generate dark & light Kurohi telemetry SVG dashboards using real GitHub GraphQL data.
 
 Zero external dependencies (Python 3 standard library only).
 
@@ -17,7 +16,6 @@ import datetime as dt
 import json
 import math
 import os
-import re
 import sys
 import urllib.request
 from pathlib import Path
@@ -26,7 +24,6 @@ from xml.sax.saxutils import escape
 USERNAME = os.environ.get("GITHUB_USERNAME", "aswin402")
 REPO_ROOT = Path(__file__).resolve().parent.parent
 ASSETS_DIR = REPO_ROOT / "assets"
-README_PATH = REPO_ROOT / "README.md"
 
 GRAPHQL_QUERY = """
 query($login: String!) {
@@ -528,160 +525,10 @@ def render_telemetry_svg(m: dict, mode: str) -> str:
 """
 
 
-def render_terminal_svg(m: dict, mode: str) -> str:
-    t = THEMES[mode]
-    W, H = 960, 386
-    gid = f"kTerm_{mode}"
-
-    swatches = [t["blood"], t["ember"], t["gold"], t["mint"], t["cyan"], t["violet"]]
-    swatch_svg = "".join(
-        f'<rect x="{324 + i * 44}" y="336" width="36" height="14" rx="3.5" fill="{col}"/>'
-        for i, col in enumerate(swatches)
-    )
-
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img" aria-label="Aswin Vishal — Terax Kurohi Profile Terminal ({t['name']})">
-  <defs>
-    <linearGradient id="{gid}_bg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="{t['bg_start']}"/>
-      <stop offset="100%" stop-color="{t['bg_end']}"/>
-    </linearGradient>
-    <linearGradient id="{gid}_enso" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="{t['blood']}"/>
-      <stop offset="55%" stop-color="{t['ember']}"/>
-      <stop offset="100%" stop-color="{t['gold']}"/>
-    </linearGradient>
-  </defs>
-
-  <rect x="1" y="1" width="{W - 2}" height="{H - 2}" rx="14" fill="url(#{gid}_bg)" stroke="{t['border']}" stroke-width="2"/>
-  <path d="M 15 1 H {W - 15} Q {W - 1} 1 {W - 1} 15 V 38 H 1 V 15 Q 1 1 15 1 Z" fill="{t['chrome_bg']}"/>
-  <line x1="1" y1="38" x2="{W - 1}" y2="38" stroke="{t['border']}" stroke-width="1.5"/>
-
-  <circle cx="22" cy="19" r="5.5" fill="{t['blood']}"/>
-  <circle cx="40" cy="19" r="5.5" fill="{t['ember']}"/>
-  <circle cx="58" cy="19" r="5.5" fill="{t['mint']}"/>
-  <text x="480" y="23" text-anchor="middle" fill="{t['text_muted']}" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12">terax ({t['name']}) — aswin --profile --verbose</text>
-
-  <!-- Left Geometric Kurohi Enso Emblem -->
-  <g transform="translate(158, 198)">
-    <!-- Outer faint astrolabe rings -->
-    <circle cx="0" cy="0" r="106" fill="none" stroke="{t['border']}" stroke-width="1" stroke-dasharray="3 5"/>
-    <circle cx="0" cy="0" r="74" fill="none" stroke="{t['border_subtle']}" stroke-width="1.2"/>
-    <!-- Cardinal ticks -->
-    <line x1="0" y1="-114" x2="0" y2="-101" stroke="{t['ember']}" stroke-width="1.6"/>
-    <line x1="0" y1="101" x2="0" y2="114" stroke="{t['ember']}" stroke-width="1.6"/>
-    <line x1="-114" y1="0" x2="-101" y2="0" stroke="{t['ember']}" stroke-width="1.6"/>
-    <line x1="101" y1="0" x2="114" y2="0" stroke="{t['ember']}" stroke-width="1.6"/>
-    <!-- Sumi-e Enso Open Brush Arc -->
-    <path d="M 62 -66 A 90 90 0 1 0 88 22" fill="none" stroke="url(#{gid}_enso)" stroke-width="11" stroke-linecap="round"/>
-    <path d="M 55 -59 A 81 81 0 1 0 79 20" fill="none" stroke="{t['text_primary']}" stroke-width="1.5" stroke-opacity="0.22" stroke-linecap="round"/>
-    <!-- Crimson Ember Seal Dot -->
-    <circle cx="77" cy="-42" r="6" fill="{t['blood']}"/>
-    <!-- Geometric AV Monogram (optically centered inside Enso) -->
-    <polyline points="-42,26 -18,-32 6,26" fill="none" stroke="{t['text_primary']}" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
-    <line x1="-33" y1="8" x2="-3" y2="8" stroke="{t['text_primary']}" stroke-width="5" stroke-linecap="round"/>
-    <polyline points="6,-26 24,26 42,-26" fill="none" stroke="{t['ember']}" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
-    <text x="0" y="138" text-anchor="middle" fill="{t['text_muted']}" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" letter-spacing="2.4">KUROHI · ASWIN402</text>
-  </g>
-
-  <line x1="296" y1="62" x2="296" y2="356" stroke="{t['border_subtle']}" stroke-width="1.2"/>
-
-  <!-- Right Terminal Profile Spec -->
-  <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13">
-    <polyline points="324,66 332,71.5 324,77" fill="none" stroke="{t['blood']}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-    <text x="342" y="76" fill="{t['text_primary']}" font-weight="600">aswin --profile --kurohi</text>
-
-    <text x="324" y="110" fill="{t['ember']}" font-weight="700" font-size="14.5">ASWIN VISHAL</text>
-    <text x="454" y="110" fill="{t['text_muted']}" font-size="12.5">@aswin402 · India (UTC+05:30)</text>
-    <line x1="324" y1="124" x2="928" y2="124" stroke="{t['border']}"/>
-
-    <text x="324" y="152" fill="{t['text_muted']}">focus</text>
-    <text x="434" y="152" fill="{t['text_primary']}">Systems, Local AI Agent Infra &amp; Full-Stack Apps</text>
-
-    <text x="324" y="178" fill="{t['text_muted']}">languages</text>
-    <text x="434" y="178" fill="{t['gold']}">Rust · Blood 0.0.24 · TypeScript · Dart · Python</text>
-
-    <text x="324" y="204" fill="{t['text_muted']}">ai engines</text>
-    <text x="434" y="204" fill="{t['cyan']}">Zenko · BloodyContext · bloodytools · agent_wiki</text>
-
-    <text x="324" y="230" fill="{t['text_muted']}">dev tools</text>
-    <text x="434" y="230" fill="{t['mint']}">ZStudio · zdoctor · zpkg · my_readme · Kurohi</text>
-
-    <text x="324" y="256" fill="{t['text_muted']}">web/mobile</text>
-    <text x="434" y="256" fill="{t['text_secondary']}">Next.js · Bun · Hono · PostgreSQL · Flutter</text>
-
-    <text x="324" y="282" fill="{t['text_muted']}">velocity</text>
-    <text x="434" y="282" fill="{t['text_primary']}">{m['total_contributions']:,} contribs/yr · {m['cur_streak']}d streak · {m['public_repos']} public repos</text>
-
-    <text x="324" y="308" fill="{t['text_muted']}">contact</text>
-    <text x="434" y="308" fill="{t['violet']}">aswinvishal402@gmail.com</text>
-
-    <!-- Kurohi 6-accent swatch bar -->
-    {swatch_svg}
-    <text x="928" y="348" text-anchor="end" fill="{t['text_muted']}" font-size="11">palette: {t['name']}</text>
-  </g>
-</svg>
-"""
-
-
-def render_ascii_activity_block(m: dict) -> str:
-    # Top 6 active months bar chart + language footprint bar chart
-    months = m["monthly"][-6:]
-    max_m = max((x["count"] for x in months), default=1)
-    m_lines = []
-    for item in months:
-        bars = max(1, int(round((item["count"] / max_m) * 40))) if item["count"] > 0 else 0
-        bar_str = "█" * bars
-        m_lines.append(f"{item['ym']:<20} {bar_str:<40}  {item['count']:>5,} contribs")
-
-    langs = m["top_langs"]
-    max_l = max((x["pct"] for x in langs), default=1.0)
-    l_lines = []
-    for item in langs:
-        name = "Dart / Flutter" if item["name"] == "Dart" else item["name"]
-        bars = max(1, int(round((item["pct"] / max_l) * 40)))
-        bar_str = "█" * bars
-        l_lines.append(f"{name:<20} {bar_str:<40}  {item['pct']:>5.1f}%")
-    l_lines.append(f"{'Blood 0.0.24 Suite':<20} {'▓' * 16:<40}  {m['blood_repos']} native repos*")
-
-    return (
-        f"Snapshot synced on **`{m['sync_date']}`** directly from GitHub GraphQL "
-        f"(**`{m['total_contributions']:,}`** annual contributions, **`{m['cur_streak']}`-day** active streak, "
-        f"**`{m['best_streak']}`-day** longest streak, **`{m['public_repos']}`** public repositories).\n\n"
-        "### Recent 6-Month Shipping Velocity (contributions / month)\n\n"
-        "```text\n"
-        + "\n".join(m_lines)
-        + "\n```\n\n"
-        "### Primary Language Footprint (public repositories)\n\n"
-        "```text\n"
-        + "\n".join(l_lines)
-        + "\n```\n\n"
-        "<sub>*GitHub Linguist does not yet classify <code>.blood</code> source files, so native Blood 0.0.24 engines are tracked explicitly alongside indexed repository byte shares.</sub>"
-    )
-
-
-def update_readme_markers(m: dict) -> bool:
-    if not README_PATH.exists():
-        return False
-    text = README_PATH.read_text(encoding="utf-8")
-    pattern = re.compile(
-        r"(<!-- KUROHI-ACTIVITY:START -->)(.*?)(<!-- KUROHI-ACTIVITY:END -->)",
-        re.DOTALL,
-    )
-    if not pattern.search(text):
-        return False
-    replacement = f"\\1\n{render_ascii_activity_block(m)}\n\\3"
-    updated = pattern.sub(replacement, text, count=1)
-    if updated != text:
-        README_PATH.write_text(updated, encoding="utf-8")
-        return True
-    return False
-
-
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Generate Kurohi GitHub Profile SVGs & sync metrics.")
+    parser = argparse.ArgumentParser(description="Generate Kurohi GitHub Profile telemetry SVGs.")
     parser.add_argument("--input", type=Path, help="Optional local JSON GraphQL response file (offline mode)")
     parser.add_argument("--user", default=USERNAME, help="GitHub username")
-    parser.add_argument("--no-readme", action="store_true", help="Skip updating README.md activity markers")
     args = parser.parse_args()
 
     if args.input:
@@ -700,15 +547,9 @@ def main() -> int:
         (ASSETS_DIR / f"kurohi-telemetry-{mode}.svg").write_text(
             render_telemetry_svg(metrics, mode), encoding="utf-8"
         )
-        (ASSETS_DIR / f"kurohi-terminal-{mode}.svg").write_text(
-            render_terminal_svg(metrics, mode), encoding="utf-8"
-        )
-
-    if not args.no_readme:
-        update_readme_markers(metrics)
 
     print(
-        f"Generated 4 Kurohi SVGs for @{metrics['login']} "
+        f"Generated Kurohi telemetry SVGs for @{metrics['login']} "
         f"({metrics['total_contributions']} contribs, {metrics['cur_streak']}d streak, {metrics['public_repos']} public repos)."
     )
     return 0
